@@ -183,7 +183,7 @@ func (r *pipeInPtysOutStdioHandler) closeAll() error {
 
 // closeSlaves closes only the slave ends of the PTY pairs.
 func (r *pipeInPtysOutStdioHandler) closeSlaves() error {
-	// PTY are managed by ptyStdioHandler alone, and are not modified externally, so
+	// PTYs are managed by ptyStdioHandler alone, and are not modified externally, so
 	// closeIfOpen() is not needed here
 	return closeAllWithCloserFunc(closeIfNotNil, r.stdoutSlave, r.stderrSlave)
 }

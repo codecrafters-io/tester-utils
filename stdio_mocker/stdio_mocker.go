@@ -21,7 +21,7 @@ func NewStdIOMocker() *IOMocker {
 func (m *IOMocker) Start() {
 	m.originalStdout = os.Stdout
 	m.originalStdin = os.Stdin
-	m.originalStdin = os.Stdin
+	m.originalStderr = os.Stderr
 
 	m.Reset()
 }

@@ -69,7 +69,7 @@ func closeIfOpen(c io.Closer) error {
 }
 
 // closeAllWithCloserFunc makes best effort (attempts to close all even in case of error)
-// to close all the io.Closer interfacs using the provided closer function.
+// to close all the io.Closer interfaces using the provided closer function.
 func closeAllWithCloserFunc(closer func(io.Closer) error, streams ...io.Closer) error {
 	var firstError error
 	for _, stream := range streams {
@@ -80,10 +80,10 @@ func closeAllWithCloserFunc(closer func(io.Closer) error, streams ...io.Closer) 
 	return firstError
 }
 
-// ResolveAbsolutePath resolves the path according the following rules:
+// ResolveAbsolutePath resolves the path according to the following rules:
 // 1. If executable is not found ('path' is neither in $PATH, nor found at the path specified) -> Error is returned
-// 2. If the 'path' contains slash, its absolute path is returned
-// 3. If the 'path' does not contains a slash, it is searched for in PATH and its absolute path
+// 2. If the 'path' contains a slash, its absolute path is returned
+// 3. If the 'path' does not contain a slash, it is searched for in PATH and its absolute path
 func ResolveAbsolutePath(path string) (absolutePath string, err error) {
 	executablePath, err := exec.LookPath(path)
 
@@ -93,7 +93,7 @@ func ResolveAbsolutePath(path string) (absolutePath string, err error) {
 	}
 
 	// No error: The executable was found
-	// 1. If 'path' was a comand, 'executablePath' is the absolute path of that command
+	// 1. If 'path' was a command, 'executablePath' is the absolute path of that command
 	// 2. If 'path' was a relative path to the executable, 'executablePath' is the relative path to that executable
 	// So, we convert the relative path to the absolute path
 	return filepath.Abs(executablePath)

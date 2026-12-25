@@ -99,7 +99,7 @@ func RandomFloat64(min, max float64) float64 {
 	result := new(big.Rat).Add(scaledToRange, bigMin)
 
 	// Convert back to float64
-	// 'exact' maybe be true or false, because float64 is not big enough to
+	// 'exact' may be true or false, because float64 is not big enough to
 	// represent every possible value of big.Rat, so we ignore it
 	resultFloat, _ := result.Float64()
 	return resultFloat
